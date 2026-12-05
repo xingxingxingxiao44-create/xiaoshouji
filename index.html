@@ -19134,7 +19134,7 @@ function netName(){var n='5G';try{var c=navigator.connection||navigator.mozConne
 function batPct(){try{var b=V12.bat;return b?Math.round(b.level*100):100;}catch(e){return 100;}}
 
 function statusBarHTML(){
-  var o=stb();
+  var o=stb();try{var _v=D.settings.v36sb;if(_v)o.on=_v.on!==false;}catch(e){}
   var h='<div class="lmh"><button type="button" class="lmib" data-pop><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b>状态栏与时间</b><span class="lmib"></span></div>';
   h+='<div class="lmbody stbody">';
   h+='<div class="sthero"><div class="stclock" id="stClock">'+clockNow()+'</div><div class="stdate" id="stDate">'+fmtDate(new Date())+'</div>'+
@@ -19152,6 +19152,7 @@ function openStatusBarPage(){
   var p=LM.push('settings',statusBarHTML(),'stpg');
   Array.prototype.forEach.call(p.querySelectorAll('[data-k]'),function(box){box.onchange=function(){
     var o=stb();o[box.getAttribute('data-k')]=!!box.checked;try{save();}catch(e){}
+    if(box.getAttribute('data-k')==='on'){try{var _v=D.settings.v36sb=D.settings.v36sb||{};_v.on=!!box.checked;save();LM.v36sb&&LM.v36sb.draw&&LM.v36sb.draw();LM.m39dev&&LM.m39dev.apply&&LM.m39dev.apply();}catch(e){}}
     try{var ph=document.getElementById('phone');if(ph)ph.classList.toggle('stb-off',o.on===false);}catch(e){}
     try{window.updateStatus&&window.updateStatus();}catch(e){}
     var t=p.querySelector('#stClock');if(t)t.textContent=clockNow();
@@ -33298,7 +33299,7 @@ document.addEventListener('click',function(){setTimeout(tone,350);},true);
 function netName(){return SB.net==='none'?'不显示':SB.net;}
 function batName(){return (SB.batNum===false?'不显示数字 · ':'')+(SB.bat==='auto'?'自动（读取手机电量'+(navigator.getBattery?'':'，不支持时显示 '+(SB.batFix||100)+'%')+'）':SB.bat+'%');}
 function sheet(){actionSheet('状态栏',[
-  {t:(SB.on?'✓ ':'')+'显示状态栏',fn:function(){SB.on=!SB.on;save();draw();tone();sync();toast(SB.on?'已打开状态栏':'已关闭状态栏');try{renderHome();}catch(e){}}},
+  {t:(SB.on?'✓ ':'')+'显示状态栏',fn:function(){SB.on=!SB.on;save();draw();tone();sync();try{LM.m39dev&&LM.m39dev.apply&&LM.m39dev.apply();}catch(e){}toast(SB.on?'已打开状态栏':'已关闭状态栏');try{renderHome();}catch(e){}}},
   {t:'网络：'+netName(),fn:function(){actionSheet('网络标识',['5G','4G','LTE','none'].map(function(k){return {t:(SB.net===k?'✓ ':'')+(k==='none'?'不显示':k),fn:function(){SB.net=k;save();draw();sync();}};}));}},
   {t:(SB.wifi?'✓ ':'')+'显示 Wi‑Fi 图标',fn:function(){SB.wifi=!SB.wifi;save();draw();sync();}},
   {t:'电量：'+batName(),fn:function(){actionSheet('电量',[{t:(SB.batNum===false?'✓ ':'')+'不显示数字（只显示电池格）',fn:function(){SB.batNum=SB.batNum===false;save();draw();sync();}},{t:(SB.bat==='auto'?'✓ ':'')+'自动（读取手机电量）',fn:function(){SB.bat='auto';save();draw();sync();}},{t:'固定数值…',fn:function(){inputSheet('固定电量',[{label:'电量 %（1 ~ 100）',value:String(SB.bat==='auto'?batLv():SB.bat)}],function(v){var n=parseInt(v[0],10);if(isNaN(n))return;SB.bat=Math.max(1,Math.min(100,n));save();draw();sync();});}}]);}}
@@ -36208,7 +36209,7 @@ function apply(){var d=cur(),H=document.documentElement,r=H.style,on=sbOn();
  r.setProperty('--m39in',(d.t+tn)+'px');r.setProperty('--m39sbh',sbh+'px');r.setProperty('--m39hb',(d.hb||0)+'px');
  if(d.nw)r.setProperty('--m39nw',d.nw+'px');r.setProperty('--m39nh',Math.min(30,sbh)+'px');
  if(d.it!=null)r.setProperty('--m39it',d.it+'px');
- if(d.kind==='island'&&DS.v36sb&&DS.v36sb.on===false){DS.v36sb.on=true;on=true;try{save();}catch(e){}try{LM.v36sb&&LM.v36sb.draw&&LM.v36sb.draw();}catch(e){}}
+ /* v134：不再在灵动岛机型下强制打开状态栏（以前每秒把「关」改回「开」，导致关不掉） */
  H.classList.toggle('m39on',on);
  H.classList.toggle('m39off',!on);r.setProperty('--m39tn',Math.max(0,tn)+'px');
  H.classList.toggle('m39and',d.kind==='android');H.classList.toggle('m39nohb',!d.hb);H.classList.toggle('m39notch',d.kind==='notch');H.classList.toggle('m39isl',d.kind==='island');H.classList.toggle('m39ios',d.kind!=='android');
