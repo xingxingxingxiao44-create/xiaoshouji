@@ -3,7 +3,7 @@
  "short_name": "Quincy",
  "start_url": "./",
  "scope": "./",
- "display": "standalone",
+ "display": "fullscreen",
  "background_color": "#ffffff",
  "theme_color": "#f2f2f5",
  "icons": [
