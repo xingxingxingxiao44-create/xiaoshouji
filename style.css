@@ -181,3 +181,6 @@
 #gf-mini-toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); z-index: 100002; background: rgba(40,42,46,.92); color: #fff;
     padding: 9px 16px; border-radius: 99px; font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; max-width: 86vw; text-align: center; }
 #gf-mini-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.gf-use { height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid #0f1419; background: #0f1419; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; font-family: system-ui, sans-serif !important; }
+.gf-use.on { background: #eef1f4; color: #536471; border-color: #e1e6ea; display: inline-flex; align-items: center; cursor: default; }
+.gf-font-acts { display: flex; align-items: center; gap: 6px; }

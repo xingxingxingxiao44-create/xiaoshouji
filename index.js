@@ -2,8 +2,9 @@
 // 批量导入字体（ttf/otf/woff/woff2/ttc/链接），一键全局应用；字号/行高可拖动或输入。
 // 字体文件存 IndexedDB，扩展设置里只存元数据。
 const MODULE = 'global_font';
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CHANGELOG = [
+    '每个字体右边都有「应用」按钮，想用哪个点哪个，一键切换',
     '全新扩展「全局字体」上线',
     '一次可导入多个字体：ttf / otf / woff / woff2 / ttc，支持拖拽',
     '支持从链接导入：字体文件直链、Google Fonts 链接、CSS @import',
@@ -496,6 +497,7 @@ function bindManager() {
         const act = b.dataset.act;
         if (act === 'close') closeManager();
         else if (act === 'apply') applySelected().then(renderAll);
+        else if (act === 'useone') { S().selected = b.dataset.id; save(); applySelected().then(renderAll); }
         else if (act === 'restore') restoreDefault().then(renderAll);
         else if (act === 'url') { const v = q('.gf-url').value; if (v.trim()) { importFromUrl(v, report).then(() => { q('.gf-url').value = ''; renderAll(); }); } }
         else if (act === 'reset-size') { const s = S(); s.size = { enabled: false, px: 15, scope: s.size.scope || 'chat' }; s.lh = { enabled: false, val: 1.5 }; save(); refreshStyle(); renderSize(); toast('字号与行高已重置'); }
@@ -579,6 +581,7 @@ function renderList() {
           <div class="gf-font-prev" data-fid="${f.id}" style="font-family:${esc(quoteFam(famOf(f)))}, ${esc(FALLBACK)} !important">${esc(PREVIEW)}</div>
         </div>
         <div class="gf-font-acts">
+          ${s.applied === f.id ? '<span class="gf-use on">已应用</span>' : `<button class="gf-use" data-act="useone" data-id="${f.id}">应用</button>`}
           <button class="gf-icon-btn sm" data-act="rename" data-id="${f.id}" aria-label="重命名">${ICON.edit}</button>
           <button class="gf-icon-btn sm danger" data-act="del" data-id="${f.id}" aria-label="删除">${ICON.trash}</button>
         </div>
