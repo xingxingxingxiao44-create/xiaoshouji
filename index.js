@@ -2,8 +2,9 @@
 // 批量导入字体（ttf/otf/woff/woff2/ttc/链接），一键全局应用；字号/行高可拖动或输入。
 // 字体文件存 IndexedDB，扩展设置里只存元数据。
 const MODULE = 'global_font';
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const CHANGELOG = [
+    '预览文字换成通用示例，不再出现角色名',
     '每个字体右边都有「应用」按钮，想用哪个点哪个，一键切换',
     '全新扩展「全局字体」上线',
     '一次可导入多个字体：ttf / otf / woff / woff2 / ttc，支持拖拽',
@@ -11,7 +12,7 @@ const CHANGELOG = [
     '「应用字体」后酒馆全局生效，重启自动应用；「恢复默认」一键还原',
     '字号 / 行高：滑块拖动或直接输入数字，可选仅聊天或全局界面',
 ];
-const PREVIEW = '你好，迟宵。The quick brown fox 0123';
+const PREVIEW = '永和九年，岁在癸丑。AaBbCc 0123';
 const FALLBACK = `system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif`;
 const STYLE_ID = 'gf-global-style';
 const DB_NAME = 'st_global_font';
@@ -456,7 +457,7 @@ function openManager() {
           <span class="gf-big">≣</span>
           <div class="gf-num"><input type="number" class="gf-lh-num" min="1" max="3" step="0.05" inputmode="decimal"><em>倍</em></div>
         </div>
-        <div class="gf-preview-box"><p>${esc(PREVIEW)}</p><p>夜深了，窗外的雪还在下，他把围巾往上拉了拉。</p></div>
+        <div class="gf-preview-box"><p>${esc(PREVIEW)}</p><p>天地玄黄，宇宙洪荒。The quick brown fox jumps over the lazy dog.</p></div>
       </section>
       <div class="gf-foot-space"></div>
     </div>
